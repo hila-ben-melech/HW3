@@ -104,15 +104,13 @@ public class Polynomial {
 	 * Returns the value of this polynomial for the given x.
 	 */
 	public double computePolynomial(double x) {
-		double currXPower = 1.0;
 		double res = 0.0;
-		for (int i = 0; i < this.coefficients.length; i++) {
-			res += (this.coefficients[i] * currXPower);
-			currXPower *= x;
+		for (int i = this.coefficients.length - 1; i >= 0; i--) {
+			res = res * x + this.coefficients[i];
 		}
 		return res;
 	}
-
+	
 	/*
 	 * Returns the first derivative of this polynomial, as a new polynomial.
 	 * The first derivative of a0 + a1*x + a2*x^2 + ... + an*x^n
